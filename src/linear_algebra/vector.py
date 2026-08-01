@@ -60,4 +60,8 @@ class Vector:
 
         numerator = self.dot_product(a, b)
         denominator = self.l_two_norm(a) * self.l_two_norm(b)
+
+        if denominator == 0:
+            raise ZeroDivisionError
+
         return round(numerator / denominator, 6)

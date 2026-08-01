@@ -20,7 +20,12 @@ def main():
         similarity = vec.cosine_similarity(a, b)
         print(similarity)
 
-    except (DimensionMisMatchError, EmptyVectorError, TypeError) as e:
+    except (
+        DimensionMisMatchError,
+        EmptyVectorError,
+        TypeError,
+        ZeroDivisionError,
+    ) as e:
         print(str(e))
 
 
