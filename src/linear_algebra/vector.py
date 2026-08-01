@@ -49,7 +49,7 @@ class Vector:
 
         for elem in v:
             result += elem * elem
-        return result
+        return result**0.5
 
     def cosine_similarity(self, a: Sequence[float], b: Sequence[float]) -> float:
         if not self._is_vector(a) or not self._is_vector(b):
