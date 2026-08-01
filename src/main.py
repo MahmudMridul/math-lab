@@ -12,10 +12,13 @@ def main():
         dot_product = vec.dot_product(a, b)
         print(dot_product)
 
-        norm_l1 = vec.l_one_norm(c)
+        norm_l1 = vec.l_one_norm(a)
         norm_l2 = vec.l_two_norm(b)
 
         print(norm_l1, norm_l2)
+
+        similarity = vec.cosine_similarity(a, b)
+        print(similarity)
 
     except (DimensionMisMatchError, EmptyVectorError, TypeError) as e:
         print(str(e))
