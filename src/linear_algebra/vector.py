@@ -1,17 +1,18 @@
+from typing import Sequence
 from exceptions.exceptions import DimensionMisMatchError, EmptyVectorError
 
 
 class Vector:
 
-    def _is_vector(self, vec: list[int]):
+    def _is_vector(self, vec: Sequence[float]):
         if not isinstance(vec, list):
             return False
         for item in vec:
-            if not isinstance(item, int):
+            if not isinstance(item, (int, float)):
                 return False
         return True
 
-    def dot_product(self, a: list[int], b: list[int]) -> int:
+    def dot_product(self, a: Sequence[float], b: Sequence[float]) -> float:
         if not self._is_vector(a) or not self._is_vector(b):
             raise TypeError("Error: Arguments must be a list of integers")
 
@@ -24,7 +25,7 @@ class Vector:
             result += a[i] * b[i]
         return result
 
-    def l_one_norm(self, v: list[int]) -> int:
+    def l_one_norm(self, v: Sequence[float]) -> float:
         if not self._is_vector(v):
             raise TypeError("Error: Argument must be a list of integers")
 
@@ -37,7 +38,7 @@ class Vector:
             result += abs(elem)
         return result
 
-    def l_two_norm(self, v: list[int]) -> int:
+    def l_two_norm(self, v: Sequence[float]) -> float:
         if not self._is_vector(v):
             raise TypeError("Error: Argument must be a list of integers")
 
@@ -49,3 +50,14 @@ class Vector:
         for elem in v:
             result += elem * elem
         return result
+
+    def cosine_similarity(self, a: Sequence[float], b: Sequence[float]) -> float:
+        if not self._is_vector(a) or not self._is_vector(b):
+            raise TypeError("Error: Arguments must be a list of integers")
+
+        if len(a) != len(b):
+            raise DimensionMisMatchError()
+
+        numerator = self.dot_product(a, b)
+        denominator = self.l_two_norm(a) * self.l_two_norm(b)
+        return round(numerator / denominator, 6)
