@@ -19,7 +19,9 @@ class Vector:
             raise TypeError("Error: Arguments must be a list of integers")
 
         if len(a) != len(b):
-            raise DimensionMisMatchError()
+            raise DimensionMisMatchError(
+                "Error: Dimensions of the given vectors are not equal."
+            )
 
         result = 0
 
@@ -32,7 +34,7 @@ class Vector:
             raise TypeError("Error: Argument must be a list of integers")
 
         if len(v) == 0 or not v:
-            raise EmptyVectorError
+            raise EmptyVectorError()
 
         result = 0
 
@@ -45,7 +47,7 @@ class Vector:
             raise TypeError("Error: Argument must be a list of integers")
 
         if len(v) == 0 or not v:
-            raise EmptyVectorError
+            raise EmptyVectorError()
 
         result = 0
 
@@ -58,12 +60,14 @@ class Vector:
             raise TypeError("Error: Arguments must be a list of integers")
 
         if len(a) != len(b):
-            raise DimensionMisMatchError()
+            raise DimensionMisMatchError(
+                "Error: Dimensions of the given vectors are not equal."
+            )
 
         numerator = self.dot_product(a, b)
         denominator = self.l_two_norm(a) * self.l_two_norm(b)
 
         if denominator == 0:
-            raise ZeroDivisionError
+            raise ZeroDivisionError()
 
         return round(numerator / denominator, 6)
