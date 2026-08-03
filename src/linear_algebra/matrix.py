@@ -49,3 +49,29 @@ class Matrix:
                 result[row].append(mat_one[row][col] + mat_two[row][col])
 
         return result
+
+    def multiply(
+        self, mat_one: Sequence[Sequence[float]], mat_two: Sequence[Sequence[float]]
+    ) -> Sequence[Sequence[float]]:
+        if not self._is_matrix(mat_one) or not self._is_matrix(mat_two):
+            raise TypeError("Error: both arguments must be matrix")
+
+        dimension_ok = len(mat_one[0]) == len(mat_two)
+
+        if not dimension_ok:
+            raise DimensionMisMatchError(
+                "Error: the number of columns in the first matrix must be equal to the number of rows in the second matrix"
+            )
+
+        cols = [0] * len(mat_two[0])
+        result = []
+
+        for i in range(len(mat_one)):
+            result.append(cols)
+
+        for row in range(len(mat_one)):
+            for col in range(len(mat_one[0])):
+                for i in range(len(mat_two)):
+                    result[row][col] += mat_one[row][i] * mat_two[i][row]
+
+        return result
