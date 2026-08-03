@@ -1,6 +1,6 @@
 import pytest
 from linear_algebra.vector import Vector
-from exceptions.exceptions import DimensionMisMatchError, EmptyVectorError
+from exceptions.exceptions import DimensionMisMatchError
 
 
 @pytest.fixture
@@ -21,8 +21,8 @@ class TestIsVector:
     def test_valid_negative_numbers(self, vector):
         assert vector._is_vector([-1, -2.5, 3]) is True
 
-    def test_empty_list_is_valid(self, vector):
-        assert vector._is_vector([]) is True
+    def test_empty_list_is_invalid(self, vector):
+        assert vector._is_vector([]) is False
 
     def test_rejects_tuple(self, vector):
         assert vector._is_vector((1, 2, 3)) is False
@@ -62,8 +62,9 @@ class TestDotProduct:
     def test_orthogonal_vectors_result_zero(self, vector):
         assert vector.dot_product([1, 0], [0, 1]) == 0
 
-    def test_empty_vectors_result_zero(self, vector):
-        assert vector.dot_product([], []) == 0
+    def test_empty_vectors_raises_type_error(self, vector):
+        with pytest.raises(TypeError):
+            vector.dot_product([], [])
 
     def test_single_element(self, vector):
         assert vector.dot_product([3], [4]) == 12
@@ -101,8 +102,8 @@ class TestLOneNorm:
     def test_zero_vector(self, vector):
         assert vector.l_one_norm([0, 0, 0]) == 0
 
-    def test_empty_list_raises(self, vector):
-        with pytest.raises(EmptyVectorError):
+    def test_empty_list_raises_type_error(self, vector):
+        with pytest.raises(TypeError):
             vector.l_one_norm([])
 
     def test_non_list_raises_type_error(self, vector):
@@ -130,8 +131,8 @@ class TestLTwoNorm:
     def test_floats(self, vector):
         assert vector.l_two_norm([1.5, 2.0]) == pytest.approx(2.5)
 
-    def test_empty_list_raises(self, vector):
-        with pytest.raises(EmptyVectorError):
+    def test_empty_list_raises_type_error(self, vector):
+        with pytest.raises(TypeError):
             vector.l_two_norm([])
 
     def test_non_list_raises_type_error(self, vector):
