@@ -1,5 +1,6 @@
 import pytest
 from linear_algebra.matrix import Matrix
+from exceptions.exceptions import DimensionMisMatchError
 
 
 @pytest.fixture
@@ -78,3 +79,34 @@ class TestIsMatrix:
 
     def test_rejects_nested_list_item(self, matrix):
         assert matrix._is_matrix([[1, [2]], [3, 4]]) is False
+
+
+class TestAdd:
+    def test_add_valid_matrices(self, matrix):
+        assert matrix.add([[1, 2], [3, 4]], [[5, 6], [7, 8]]) == [[6, 8], [10, 12]]
+
+    def test_add_float_matrices(self, matrix):
+        assert matrix.add([[1.5, 2.5]], [[1.5, 2.5]]) == [[3.0, 5.0]]
+
+    def test_add_single_element_matrices(self, matrix):
+        assert matrix.add([[1]], [[2]]) == [[3]]
+
+    def test_add_raises_type_error_when_first_arg_not_matrix(self, matrix):
+        with pytest.raises(TypeError):
+            matrix.add(None, [[1, 2], [3, 4]])
+
+    def test_add_raises_type_error_when_second_arg_not_matrix(self, matrix):
+        with pytest.raises(TypeError):
+            matrix.add([[1, 2], [3, 4]], None)
+
+    def test_add_raises_type_error_when_both_args_not_matrix(self, matrix):
+        with pytest.raises(TypeError):
+            matrix.add(None, None)
+
+    def test_add_raises_dimension_mismatch_for_different_row_count(self, matrix):
+        with pytest.raises(DimensionMisMatchError):
+            matrix.add([[1, 2]], [[1, 2], [3, 4]])
+
+    def test_add_raises_dimension_mismatch_for_different_column_count(self, matrix):
+        with pytest.raises(DimensionMisMatchError):
+            matrix.add([[1, 2, 3]], [[1, 2]])
