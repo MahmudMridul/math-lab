@@ -1,6 +1,6 @@
 class DimensionMisMatchError(Exception):
-    def __init__(self):
-        super().__init__("Error: Dimensions of the given vectors are not equal.")
+    def __init__(self, msg: str = ""):
+        super().__init__()
 
 
 class EmptyVectorError(Exception):
