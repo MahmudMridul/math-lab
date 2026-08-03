@@ -5,6 +5,8 @@ from exceptions.exceptions import DimensionMisMatchError, EmptyVectorError
 class Vector:
 
     def _is_vector(self, vec: Sequence[float]):
+        if not vec or len(vec) == 0:
+            return False
         if not isinstance(vec, list):
             return False
         for item in vec:
