@@ -1,4 +1,4 @@
-from typing import Sequence
+from typing import Sequence, MutableSequence
 from exceptions.exceptions import DimensionMisMatchError
 
 
@@ -52,7 +52,7 @@ class Matrix:
 
     def multiply(
         self, mat_one: Sequence[Sequence[float]], mat_two: Sequence[Sequence[float]]
-    ) -> Sequence[Sequence[float]]:
+    ) -> list[list[float]]:
         if not self._is_matrix(mat_one) or not self._is_matrix(mat_two):
             raise TypeError("Error: both arguments must be matrix")
 
@@ -63,7 +63,7 @@ class Matrix:
                 "Error: the number of columns in the first matrix must be equal to the number of rows in the second matrix"
             )
 
-        result = [[0.] * len(mat_two[0]) for _ in range(len(mat_one))]
+        result = self._create_zero_matrix(len(mat_one), len(mat_two[0]))
 
         for row in range(len(result)):
             for col in range(len(result[0])):
@@ -71,3 +71,7 @@ class Matrix:
                     result[row][col] += mat_one[row][i] * mat_two[i][col]
 
         return result
+
+    def _create_zero_matrix(self, row: int, col: int) -> list[list[float]]:
+        matrix = [[0.] * col for _ in range(row)]
+        return matrix 

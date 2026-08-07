@@ -24,7 +24,9 @@ def main():
         similarity = vec.cosine_similarity(a, b)
         print(similarity)
 
-        mat.multiply(m1, m2)
+        mul = mat.multiply(m1, m2)
+
+        print(mul)
 
     except (
         DimensionMisMatchError,
