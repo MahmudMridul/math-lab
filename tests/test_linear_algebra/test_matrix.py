@@ -150,3 +150,31 @@ class TestMultiply:
     def test_multiply_raises_dimension_mismatch_when_incompatible(self, matrix):
         with pytest.raises(DimensionMisMatchError):
             matrix.multiply([[1, 2], [3, 4]], [[1, 2], [3, 4], [5, 6]])
+
+
+class TestTranspose:
+    def test_transpose_square_matrix(self, matrix):
+        assert matrix.transpose([[1, 2], [3, 4]]) == [[1.0, 3.0], [2.0, 4.0]]
+
+    def test_transpose_rectangular_matrix(self, matrix):
+        assert matrix.transpose([[1, 2, 3], [4, 5, 6]]) == [
+            [1.0, 4.0],
+            [2.0, 5.0],
+            [3.0, 6.0],
+        ]
+
+    def test_transpose_single_row_matrix(self, matrix):
+        assert matrix.transpose([[1, 2, 3]]) == [[1.0], [2.0], [3.0]]
+
+    def test_transpose_single_column_matrix(self, matrix):
+        assert matrix.transpose([[1], [2], [3]]) == [[1.0, 2.0, 3.0]]
+
+    def test_transpose_single_element_matrix(self, matrix):
+        assert matrix.transpose([[5]]) == [[5.0]]
+
+    def test_transpose_float_matrix(self, matrix):
+        assert matrix.transpose([[1.5, 2.5]]) == [[1.5], [2.5]]
+
+    def test_transpose_raises_type_error_when_arg_not_matrix(self, matrix):
+        with pytest.raises(TypeError):
+            matrix.transpose(None)
