@@ -63,15 +63,11 @@ class Matrix:
                 "Error: the number of columns in the first matrix must be equal to the number of rows in the second matrix"
             )
 
-        cols = [0] * len(mat_two[0])
-        result = []
+        result = [[0.] * len(mat_two[0]) for _ in range(len(mat_one))]
 
-        for i in range(len(mat_one)):
-            result.append(cols)
-
-        for row in range(len(mat_one)):
-            for col in range(len(mat_one[0])):
+        for row in range(len(result)):
+            for col in range(len(result[0])):
                 for i in range(len(mat_two)):
-                    result[row][col] += mat_one[row][i] * mat_two[i][row]
+                    result[row][col] += mat_one[row][i] * mat_two[i][col]
 
         return result
