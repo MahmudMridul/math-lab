@@ -110,3 +110,43 @@ class TestAdd:
     def test_add_raises_dimension_mismatch_for_different_column_count(self, matrix):
         with pytest.raises(DimensionMisMatchError):
             matrix.add([[1, 2, 3]], [[1, 2]])
+
+
+class TestMultiply:
+    def test_multiply_square_matrices(self, matrix):
+        assert matrix.multiply([[1, 2], [3, 4]], [[5, 6], [7, 8]]) == [
+            [19.0, 22.0],
+            [43.0, 50.0],
+        ]
+
+    def test_multiply_rectangular_matrices(self, matrix):
+        assert matrix.multiply([[1, 2, 3]], [[1], [2], [3]]) == [[14.0]]
+
+    def test_multiply_single_element_matrices(self, matrix):
+        assert matrix.multiply([[2]], [[3]]) == [[6.0]]
+
+    def test_multiply_float_matrices(self, matrix):
+        assert matrix.multiply([[1.5, 2.0]], [[1.0], [2.0]]) == [[5.5]]
+
+    def test_multiply_produces_non_square_result(self, matrix):
+        assert matrix.multiply([[1, 2], [3, 4], [5, 6]], [[1, 0], [0, 1]]) == [
+            [1.0, 2.0],
+            [3.0, 4.0],
+            [5.0, 6.0],
+        ]
+
+    def test_multiply_raises_type_error_when_first_arg_not_matrix(self, matrix):
+        with pytest.raises(TypeError):
+            matrix.multiply(None, [[1, 2], [3, 4]])
+
+    def test_multiply_raises_type_error_when_second_arg_not_matrix(self, matrix):
+        with pytest.raises(TypeError):
+            matrix.multiply([[1, 2], [3, 4]], None)
+
+    def test_multiply_raises_type_error_when_both_args_not_matrix(self, matrix):
+        with pytest.raises(TypeError):
+            matrix.multiply(None, None)
+
+    def test_multiply_raises_dimension_mismatch_when_incompatible(self, matrix):
+        with pytest.raises(DimensionMisMatchError):
+            matrix.multiply([[1, 2], [3, 4]], [[1, 2], [3, 4], [5, 6]])
