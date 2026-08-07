@@ -72,6 +72,18 @@ class Matrix:
 
         return result
 
+    def transpose(self, mat: Sequence[Sequence[float]]) -> list[list[float]]:
+        if not self._is_matrix(mat):
+            raise TypeError("Error: both arguments must be matrix")
+
+        rows, cols = len(mat), len(mat[0])
+        result = self._create_zero_matrix(cols, rows)
+
+        for row in range(cols):
+            for col in range(rows):
+                result[row][col] = mat[col][row]
+        return result
+
     def _create_zero_matrix(self, row: int, col: int) -> list[list[float]]:
         matrix = [[0.] * col for _ in range(row)]
         return matrix 
